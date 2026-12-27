@@ -1,12 +1,12 @@
 <div align="center">
 
-# 🎬 CASTLOCK WORLD
+# CASTLOCK WORLD
 
 **Your friends are the cast.**
 
 Hop onto a little island together, act out a scene, and take the movie home.
 
-[**▶ Play it in your browser**](https://ssz2605.github.io/castlock/) &nbsp;·&nbsp; [Story mode](https://ssz2605.github.io/castlock/story.html)
+[**Play it in your browser**](https://ssz2605.github.io/castlock/) | [Story mode](https://ssz2605.github.io/castlock/story.html)
 
 ![Three players around an open supply crate, red smoke rising, one shouting "I TOLD you. RUN!"](docs/scene.jpg)
 
@@ -20,11 +20,11 @@ Making even a tiny animated skit usually means learning heavy software or paying
 
 | | |
 |---|---|
-| 👯 **Play together** | Create a room and share the 6-character code (up to 6 players) |
-| 🏃 **Act** | Walk, run, talk and open the mysterious supply crate |
-| 🎥 **Direct** | Switch between four camera angles |
-| 💾 **Keep it** | Hit record, then save your movie |
-| ✍️ **Write** | Type a story in English or Hinglish and watch it play out |
+| **Play together** | Create a room and share the 6-character code (up to 6 players) |
+| **Act** | Walk, run, talk and open the mysterious supply crate |
+| **Direct** | Switch between four camera angles |
+| **Keep it** | Hit record, then save your movie |
+| **Write** | Type a story in English or Hinglish and watch it play out |
 
 The **hooded** character can also jump, cheer, fight, sit and dramatically fall over. The **soldier** looks cooler but only stands, walks and runs.
 
