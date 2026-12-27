@@ -1,6 +1,6 @@
 // Peer-to-peer rooms. The host relays messages between guests. Everything received is checked,
 // because anyone who has a room code can send data.
-import { OUTFITS, CLIPS } from './actors.js';
+import { OUTFITS, CLIPS, KINDS } from './actors.js';
 
 export const MAX_PLAYERS = 6;
 const PREFIX = 'castlock-room-';
@@ -10,7 +10,7 @@ const str = (x, n) => String(x ?? '').replace(/[\u0000-\u001f]/g, ' ').slice(0, 
 export function clean(msg) {
   if (!msg || typeof msg !== 'object') return null;
   const id = str(msg.id, 80);
-  if (msg.type === 'state') return { type: 'state', id, name: str(msg.name, 12) || 'Player', outfit: Object.hasOwn(OUTFITS, msg.outfit) ? msg.outfit : 'green',
+  if (msg.type === 'state') return { type: 'state', id, name: str(msg.name, 12) || 'Player', outfit: Object.hasOwn(OUTFITS, msg.outfit) ? msg.outfit : 'green', kind: KINDS.includes(msg.kind) ? msg.kind : 'hooded',
     x: num(msg.x, 30), z: num(msg.z, 30), yaw: num(msg.yaw, 100), anim: Object.hasOwn(CLIPS, msg.anim) ? msg.anim : 'idle' };
   if (msg.type === 'say') return { type: 'say', id, text: str(msg.text, 80) };
   if (msg.type === 'crate') return { type: 'crate', id, open: msg.open === true };

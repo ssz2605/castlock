@@ -28,6 +28,7 @@ Open http://localhost:5173. Needs Node.js and an internet connection (Three.js a
 
 - Code: MIT (see LICENSE)
 - [Three.js](https://threejs.org) and [PeerJS](https://peerjs.com): MIT
-- Character: Rogue (Hooded), [KayKit Adventurers](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0) by Kay Lousberg, CC0
+- Soldier character: loaded at run time from the [three.js examples](https://github.com/mrdoob/three.js/tree/r180/examples/models/gltf) (made with Mixamo); not included in this repository or covered by its licence
+- Hooded character: Rogue (Hooded), [KayKit Adventurers](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0) by Kay Lousberg, CC0
 
 Independent project, not affiliated with any game company.

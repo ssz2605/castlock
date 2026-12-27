@@ -1,28 +1,30 @@
 import { W, H, v, view, ui, renderer, scene, camera, CRATE, lid, glowMat, beam, smoke, sea } from './world.js';
-import { makeActor, animate, OUTFITS } from './actors.js';
+import { makeActor, animate, OUTFITS, HAS_SOLDIER } from './actors.js';
 import { connect } from './net.js';
 
 const $ = id => document.getElementById(id);
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
 // ---------- me ----------
-let me = makeActor('green'), outfit = 'green', myName = 'Player', link = null, playing = false;
+let kind = HAS_SOLDIER ? 'soldier' : 'hooded', outfit = 'gold', me = makeActor(outfit, kind), myName = 'Player', link = null, playing = false;
 let yaw = Math.PI, action = null, actionUntil = 0, crateOpen = 0, title = 'The Last Supply Drop', titleAt = 0;
 const others = new Map(), speech = new Map();
 me.model.rotation.y = yaw;
 
-$('outfit').onchange = () => {
+const soldierLacks = ['jump', 'cheer', 'fight', 'sit', 'fall'];
+function showMoves() { document.querySelectorAll('[data-act]').forEach(b => { b.hidden = kind === 'soldier' && soldierLacks.includes(b.dataset.act); }); }
+$('outfit').onchange = $('character').onchange = () => {
   scene.remove(me.model); const p = me.model.position.clone();
-  outfit = $('outfit').value; me = makeActor(outfit); me.model.position.copy(p); me.model.rotation.y = yaw;
+  outfit = $('outfit').value; kind = $('character').value; showMoves(); me = makeActor(outfit, kind); me.model.position.copy(p); me.model.rotation.y = yaw;
 };
 
 function onMessage(m) {
   if (m.type === 'state') {
     let o = others.get(m.id);
-    if (!o || o.outfit !== m.outfit) {
+    if (!o || o.outfit !== m.outfit || o.kind !== m.kind) {
       if (!o && others.size >= 5) return;
       if (o) scene.remove(o.actor.model);
-      o = { actor: makeActor(m.outfit), outfit: m.outfit, target: v(m.x, 0, m.z) };
+      o = { actor: makeActor(m.outfit, m.kind), outfit: m.outfit, kind: m.kind, target: v(m.x, 0, m.z) };
       o.actor.model.position.copy(o.target); others.set(m.id, o);
       if (link && $('hosting').value === 'yes') { link.send({ type: 'scene', title }); link.send({ type: 'crate', open: crateOpen > 0 }); }
     }
@@ -54,15 +56,16 @@ $('scene').onchange = () => { setScene($('scene').value); link?.send({ type: 'sc
 // ---------- controls ----------
 const held = new Set();
 const typing = () => /INPUT|SELECT/.test(document.activeElement?.tagName);
-function act(kind) {
+function act(move) {
   if (!playing) return;
-  if (kind === 'open') {
+  if (kind === 'soldier' && soldierLacks.includes(move)) return;
+  if (move === 'open') {
     if (me.model.position.distanceTo(CRATE) > 2.4) { $('status').textContent = 'Walk closer to the crate to open it.'; return; }
     const open = !crateOpen; setCrate(open); link?.send({ type: 'crate', open });
   }
-  action = kind; actionUntil = kind === 'sit' || kind === 'fall' ? Infinity : performance.now() + 1600;
-  if (kind === 'cheer') [392, 494, 587, 784].forEach((f, i) => tone(0.5, f, f, 0.2, 'triangle', i * 0.1));
-  if (kind === 'fight') tone(0.35, 170, 50, 0.7, 'sine', 0.3);
+  action = move; actionUntil = move === 'sit' || move === 'fall' ? Infinity : performance.now() + 1600;
+  if (move === 'cheer') [392, 494, 587, 784].forEach((f, i) => tone(0.5, f, f, 0.2, 'triangle', i * 0.1));
+  if (move === 'fight') tone(0.35, 170, 50, 0.7, 'sine', 0.3);
 }
 addEventListener('keydown', e => {
   if (!playing || typing()) return;
@@ -210,9 +213,10 @@ function frame(now) {
 setInterval(() => {
   if (!link) return;
   const p = me.model.position;
-  link.send({ type: 'state', name: myName, outfit, x: p.x, z: p.z, yaw, anim: myAnim });
+  link.send({ type: 'state', name: myName, outfit, kind, x: p.x, z: p.z, yaw, anim: myAnim });
 }, 66);
 renderer.setAnimationLoop(frame);
-for (const name of Object.keys(OUTFITS)) $('outfit').add(new Option(name, name));
+for (const name of Object.keys(OUTFITS)) $('outfit').add(new Option(name, name, false, name === outfit));
+$('character').value = kind; $('character').options[0].disabled = !HAS_SOLDIER; showMoves();
 window.castlock = { get players() { return [...others.values()].map(o => ({ name: o.name, outfit: o.outfit, x: +o.target.x.toFixed(2), z: +o.target.z.toFixed(2) })); }, get crateOpen() { return !!crateOpen; } };
 console.log('CASTLOCK ready');

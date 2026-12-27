@@ -1,4 +1,5 @@
-// The playable character: one CC0 model, recoloured per outfit.
+// The playable characters. "hooded" is a CC0 model in this repo; "soldier" is loaded from the
+// three.js project's copy and is deliberately not stored here.
 import { THREE, scene } from './world.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
@@ -7,7 +8,13 @@ export const OUTFITS = { green: null, blue: 0.6, red: 0.0, purple: 0.77, gold: 0
 export const CLIPS = { idle: 'Idle', walk: 'Walking_A', run: 'Running_A', open: 'Interact', pick: 'PickUp', cheer: 'Cheer',
   fight: '1H_Melee_Attack_Slice_Diagonal', jump: 'Jump_Full_Short', sit: 'Sit_Floor_Down', fall: 'Death_A', say: 'Idle' };
 const ONCE = ['sit', 'fall'];
-const gltf = await new GLTFLoader().loadAsync('./assets/Rogue_Hooded.glb');
+const loader = new GLTFLoader();
+const hooded = await loader.loadAsync('./assets/Rogue_Hooded.glb');
+const soldier = await loader.loadAsync('https://cdn.jsdelivr.net/gh/mrdoob/three.js@r180/examples/models/gltf/Soldier.glb').catch(() => null);
+export const HAS_SOLDIER = soldier !== null;
+export const KINDS = ['soldier', 'hooded'];
+const SOLDIER_CLIPS = { idle: 'Idle', walk: 'Walk', run: 'Run' };   // it has no other moves
+const SOLDIER_TINTS = { gold: 0xffffff, green: 0x9be59b, blue: 0x7fb2ff, red: 0xff8a80, purple: 0xc79bff, black: 0x6a7080 };
 const cache = new Map();
 
 // Repaint only the green cloth in the texture, so skin and leather keep their colours.
@@ -29,17 +36,22 @@ function recolour(map, hue) {
   return t;
 }
 
-export function makeActor(outfit = 'green') {
-  const model = clone(gltf.scene); model.scale.setScalar(0.78); scene.add(model);
-  const hue = OUTFITS[outfit] ?? null;
-  model.traverse(o => {
+export function makeActor(outfit = 'green', kind = 'hooded') {
+  const armoured = kind === 'soldier' && HAS_SOLDIER;
+  const gltf = armoured ? soldier : hooded;
+  const body = clone(gltf.scene); body.scale.setScalar(armoured ? 1.1 : 0.78);
+  if (armoured) body.rotation.y = Math.PI;                 // the soldier model faces backwards
+  const model = new THREE.Group(); model.add(body); scene.add(model);
+  const hue = armoured ? null : OUTFITS[outfit] ?? null;
+  body.traverse(o => {
     if (/crossbow|knife|throwable/i.test(o.name)) o.visible = false;
     if (!o.isMesh) return;
     o.castShadow = true; o.frustumCulled = false;
+    if (armoured) { o.material = o.material.clone(); o.material.color.set(SOLDIER_TINTS[outfit] ?? 0xffffff); }
     if (hue !== null && o.material.map) { o.material = o.material.clone(); o.material.map = recolour(o.material.map, hue); }
   });
-  const mixer = new THREE.AnimationMixer(model), acts = {};
-  for (const [key, name] of Object.entries(CLIPS)) {
+  const mixer = new THREE.AnimationMixer(body), acts = {};
+  for (const [key, name] of Object.entries(armoured ? SOLDIER_CLIPS : CLIPS)) {
     const clip = THREE.AnimationClip.findByName(gltf.animations, name);
     if (clip) acts[key] = mixer.clipAction(clip);
   }
