@@ -1,34 +1,78 @@
-# CASTLOCK WORLD
+<div align="center">
 
-Act out little movies with friends on a 3D island, then save them as video. Runs in the browser with no account and no per-video cost.
+# 🎬 CASTLOCK WORLD
 
-- **Rooms** for up to 6 friends: create one, share the 6-character code
-- Walk, run, jump, sit, fight, cheer, talk and open the supply crate
-- Four camera angles and one-button recording
-- **Story mode** (`story.html`): write a story in English or Hinglish and watch it acted
+**Your friends are the cast.**
 
-## Run it
+Hop onto a little island together, act out a scene, and take the movie home.
 
-    git clone https://github.com/ssz2605/castlock
-    cd castlock
-    npm start
+[**▶ Play it in your browser**](https://ssz2605.github.io/castlock/) &nbsp;·&nbsp; [Story mode](https://ssz2605.github.io/castlock/story.html)
 
-Open http://localhost:5173. Needs Node.js and an internet connection (Three.js and PeerJS load from jsDelivr).
+![Three players around an open supply crate, red smoke rising, one shouting "I TOLD you. RUN!"](docs/scene.jpg)
 
-    npm test    # story reader tests
+</div>
 
-## Limits
+## Why I made this
 
-- Early prototype. Each player records their own view.
-- Rooms use the free public PeerJS signalling server, which has no uptime guarantee. Some college or office networks block peer-to-peer connections.
-- Connections are direct, so other players in a room may be able to see your IP address. Play with people you know.
-- The story reader matches keywords; it is not AI.
+Making even a tiny animated skit usually means learning heavy software or paying for AI video. I wanted something you could open in a tab, share a code with friends, and start messing around. No installs, no sign-up, no cost per video.
+
+## What you can do
+
+| | |
+|---|---|
+| 👯 **Play together** | Create a room and share the 6-character code (up to 6 players) |
+| 🏃 **Act** | Walk, run, talk and open the mysterious supply crate |
+| 🎥 **Direct** | Switch between four camera angles |
+| 💾 **Keep it** | Hit record, then save your movie |
+| ✍️ **Write** | Type a story in English or Hinglish and watch it play out |
+
+The **hooded** character can also jump, cheer, fight, sit and dramatically fall over. The **soldier** looks cooler but only stands, walks and runs.
+
+## How to play
+
+1. Open the [live link](https://ssz2605.github.io/castlock/), pick a name and a character.
+2. Press **Create room** and send the code to your friends.
+3. Press **Record** and start acting.
+
+| Key | Does |
+|---|---|
+| `W` `A` `S` `D` / arrows | Move |
+| `Shift` | Run |
+| `E` | Open the crate (stand close) |
+| `T` | Talk |
+| `1` to `4` | Change camera |
+| `Space` `F` `C` `X` `Z` | Jump, fight, cheer, sit, fall (hooded only) |
+
+## Run it yourself
+
+```bash
+git clone https://github.com/ssz2605/castlock
+cd castlock
+npm start      # then open http://localhost:5173
+npm test       # story reader tests
+```
+
+You'll need Node.js and an internet connection, since Three.js and PeerJS load from a CDN.
+
+## Honest notes
+
+This is an early prototype, and there are rough edges:
+
+- Rooms have only been tested with three players on one laptop, not across separate devices.
+- Each player records their own view.
+- Rooms use PeerJS's free public server. Some college or office networks block the connection.
+- Connections are direct, so people in your room may be able to see your IP address. Play with friends.
+- The story reader spots keywords. It isn't AI, so it won't understand everything you write.
+- It hasn't been properly tested on phones or Safari yet. If something breaks, please [open an issue](https://github.com/ssz2605/castlock/issues).
+
+## What's next
+
+Parachute drops, jetpacks, a drivable car, boss battles and (eventually) gunfights. Ideas and pull requests are welcome.
 
 ## Credits
 
-- Code: MIT (see LICENSE)
-- [Three.js](https://threejs.org) and [PeerJS](https://peerjs.com): MIT
-- Soldier character: loaded at run time from the [three.js examples](https://github.com/mrdoob/three.js/tree/r180/examples/models/gltf) (made with Mixamo); not included in this repository or covered by its licence
-- Hooded character: Rogue (Hooded), [KayKit Adventurers](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0) by Kay Lousberg, CC0
+- [Three.js](https://threejs.org) and [PeerJS](https://peerjs.com), both MIT
+- Soldier: loaded from the [three.js examples](https://github.com/mrdoob/three.js/tree/r180/examples/models/gltf) (made with Mixamo). It isn't stored in this repo or covered by its licence.
+- Hooded character: Rogue from [KayKit Adventurers](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0) by Kay Lousberg, CC0
 
-Independent project, not affiliated with any game company.
+Code is [MIT](LICENSE). This is an independent project, not affiliated with any game company.
