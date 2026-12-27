@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CASTLOCK WORLD</title>
+<style>
+body{margin:0 auto;max-width:980px;background:#0b0d12;color:#fff;font-family:Bahnschrift,system-ui,sans-serif;padding:12px}
+canvas{width:100%;aspect-ratio:16/9;background:#000;display:block;border-radius:8px}
+input,select,button{background:#1b1f29;color:#fff;border:1px solid #3a4152;border-radius:6px;padding:8px 10px;font:inherit}
+button{cursor:pointer;user-select:none;touch-action:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.go,#save{background:#ffc61a;color:#17130a;border:0;border-radius:6px;padding:9px 18px;font-weight:700;text-decoration:none}
+a{color:#8fc2ff}small{color:#8b93a7}[hidden]{display:none!important}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+</head><body>
+<canvas id="view" width="1280" height="720"></canvas>
+<input type="hidden" id="hosting" value="no">
+<section id="lobby">
+  <div class="row"><label>Name <input id="name" maxlength="12" value="Riya"></label><label>Outfit <select id="outfit"></select></label></div>
+  <div class="row"><button class="go" id="host">Create room</button><input id="code" maxlength="6" placeholder="Room code"><button id="join">Join room</button><button id="solo">Play solo</button></div>
+  <p><a href="story.html">Or write a story and watch it &#8594;</a></p>
+</section>
+<section id="game" hidden>
+  <div class="row"><strong id="room"></strong>
+    <select id="scene"><option>The Last Supply Drop</option><option>The Betrayal</option><option>Hostel Heist</option></select>
+    <select id="camera"><option value="1">1 Follow</option><option value="2">2 Wide</option><option value="3">3 Close-up</option><option value="4">4 Low</option></select>
+    <button class="go" id="record">&#9679; Record</button><a id="save" hidden>Save movie</a></div>
+  <div class="row"><button data-hold="a">&#8592;</button><button data-hold="w">&#8593;</button><button data-hold="s">&#8595;</button><button data-hold="d">&#8594;</button><button data-hold="shift">Run</button>
+    <button data-act="jump">Jump</button><button data-act="cheer">Cheer</button><button data-act="fight">Fight</button><button data-act="sit">Sit</button><button data-act="fall">Fall</button><button data-act="open">Open crate</button></div>
+  <div class="row"><input id="say" maxlength="80" placeholder="Say something..."><button id="send">Say</button></div>
+  <small>Keys: WASD or arrows move, Shift runs, Space jumps, E opens, F fights, C cheers, X sits, Z falls, T talks, 1-4 cameras.</small>
+</section>
+<p id="status" role="status"></p>
+<small>Rooms connect players directly (PeerJS), so people in your room may be able to see your IP address. Share codes only with friends. Videos are recorded on your device.</small>
+<script type="module" src="play.js"></script>
+</body></html>

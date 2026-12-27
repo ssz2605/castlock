@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CASTLOCK: story to movie</title>
+<style>
+body{margin:0 auto;max-width:960px;background:#0b0d12;color:#fff;font-family:Bahnschrift,system-ui,sans-serif;padding:14px}
+h1{color:#ffc61a;letter-spacing:5px;margin:6px 0}
+canvas{width:100%;aspect-ratio:16/9;background:#000;display:block;border-radius:8px}
+textarea,input,select,button{background:#1b1f29;color:#fff;border:1px solid #3a4152;border-radius:6px;padding:7px 9px;font:inherit}
+textarea{width:100%;box-sizing:border-box}
+button{cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+#make,#save{background:#ffc61a;color:#17130a;border:0;border-radius:6px;padding:10px 22px;font-weight:700;text-decoration:none}
+#make:disabled{opacity:.5}
+ol{padding-left:24px}li{margin:6px 0}li>*{margin-right:6px}
+[hidden]{display:none!important}
+small{color:#8b93a7}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
+</head><body>
+<h1>CASTLOCK</h1>
+<p><a href="./" style="color:#8fc2ff">&#8592; Play with friends</a></p>
+<canvas id="view" width="1280" height="720"></canvas>
+<div class="row"><button id="make" type="button">&#9654; Make my movie</button><a id="save" hidden>Save video</a><button id="share" type="button">Copy story link</button><span id="status" role="status"></span></div>
+
+<h3>1. Write your story</h3>
+<textarea id="story" rows="5">One cloudy morning on the island.
+Riya walks to the crate and says "Found it".
+She opens the crate.
+Aman runs to the car.
+Neha walks to the crate.
+Aman says "Wait for me!"
+Everyone celebrates.</textarea>
+<div class="row"><button id="write" type="button">Turn story into scenes</button><small>Cast: Riya, Aman, Neha. Places: crate, car, tower, house, beach. English or Hinglish. Put speech in "quotes".</small></div>
+
+<h3>2. Fix the scenes</h3>
+<ol id="cards"></ol>
+<div class="row"><button id="add" type="button">+ Add scene</button>
+<label>Title <input id="title" maxlength="22" value="The Drop"></label>
+<label>Smoke <select id="smoke"><option value="#ff3b2a">Red</option><option value="#8b4dff">Purple</option><option value="#22c97a">Green</option><option value="#2f9bff">Blue</option></select></label></div>
+<small>Everything runs and records on your device. Nothing is uploaded. Character: KayKit by Kay Lousberg (CC0).</small>
+<script type="module" src="main.js"></script>
+</body></html>

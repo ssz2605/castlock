@@ -1,0 +1,1 @@
+{ "name": "castlock", "private": true, "type": "module", "scripts": { "start": "node server.cjs", "test": "node test.js" } }
