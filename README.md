@@ -22,6 +22,10 @@ Making even a tiny animated skit usually means learning heavy software or paying
 |---|---|
 | **Play together** | Create a room and share the 6-character code (up to 6 players) |
 | **Act** | Walk, run, talk and open the mysterious supply crate |
+| **Drop in** | Parachute onto the island or fly around with a jetpack |
+| **Drive** | Take the neon supercar and hit the ramp for a barrel roll. Friends can ride on top |
+| **Fight** | Pick up a rifle for a friendly shootout, or team up against a giant boss |
+| **Go big** | The host can set off explosions and slow motion |
 | **Direct** | Switch between four camera angles |
 | **Keep it** | Hit record, then save your movie |
 | **Write** | Type a story in English or Hinglish and watch it play out |
@@ -41,6 +45,10 @@ The **hooded** character can also jump, cheer, fight, sit and dramatically fall 
 | `E` | Open the crate (stand close) |
 | `T` | Talk |
 | `1` to `4` | Change camera |
+| `P` / `J` | Parachute drop / jetpack |
+| `V` | Get in or out of the car |
+| `G`, then hold `F` | Draw the rifle and fire (it aims at the nearest target) |
+| `B` `N` `M` | Host only: boss, explosion, slow motion |
 | `Space` `F` `C` `X` `Z` | Jump, fight, cheer, sit, fall (hooded only) |
 
 ## Run it yourself
@@ -58,7 +66,8 @@ You'll need Node.js and an internet connection, since Three.js and PeerJS load f
 
 This is an early prototype, and there are rough edges:
 
-- Rooms have only been tested with three players on one laptop, not across separate devices.
+- Rooms have only been tested on one laptop, not across separate devices.
+- Gunfights and damage trust each player's browser, so someone could cheat. Play with friends.
 - Each player records their own view.
 - Rooms use PeerJS's free public server. Some college or office networks block the connection.
 - Connections are direct, so people in your room may be able to see your IP address. Play with friends.
@@ -67,7 +76,7 @@ This is an early prototype, and there are rough edges:
 
 ## What's next
 
-Parachute drops, jetpacks, a drivable car, boss battles and (eventually) gunfights. Ideas and pull requests are welcome.
+A jet you can fly, more maps, more boss moves and better character animations. Ideas and pull requests are welcome.
 
 ## Credits
 

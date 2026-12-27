@@ -27,8 +27,10 @@ a{color:#8fc2ff}small{color:#8b93a7}[hidden]{display:none!important}
     <button class="go" id="record">&#9679; Record</button><a id="save" hidden>Save movie</a></div>
   <div class="row"><button data-hold="a">&#8592;</button><button data-hold="w">&#8593;</button><button data-hold="s">&#8595;</button><button data-hold="d">&#8594;</button><button data-hold="shift">Run</button>
     <button data-act="jump">Jump</button><button data-act="cheer">Cheer</button><button data-act="fight">Fight</button><button data-act="sit">Sit</button><button data-act="fall">Fall</button><button data-act="open">Open crate</button></div>
+  <div class="row"><button data-do="drop">Parachute drop</button><button data-hold="j">Jetpack (hold)</button><button data-do="car">Car in / out</button><button data-do="gun">Gun on / off</button><button data-hold="fire">Fire (hold)</button>
+    <button data-do="boss" data-host>Summon boss</button><button data-do="blast" data-host>Explosion</button><button data-do="slow" data-host>Slow motion</button></div>
   <div class="row"><input id="say" maxlength="80" placeholder="Say something..."><button id="send">Say</button></div>
-  <small>Keys: WASD or arrows move, Shift runs, Space jumps, E opens, F fights, C cheers, X sits, Z falls, T talks, 1-4 cameras.</small>
+  <small>Keys: WASD or arrows move, Shift runs, T talks, 1-4 cameras. P parachutes, J jetpack, V car (drive fast into the ramp), G gun then hold F to fire, E opens the crate. Host: B boss, N explosion, M slow motion. Hooded only: Space jumps, F fights, C cheers, X sits, Z falls.</small>
 </section>
 <p id="status" role="status"></p>
 <small>Rooms connect players directly (PeerJS), so people in your room may be able to see your IP address. Share codes only with friends. Videos are recorded on your device.</small>
